@@ -50,10 +50,10 @@ export function Auth() {
               LSD
             </div>
             <h1 className="font-display text-3xl tracking-tight text-lsd-gray-900">
-              {mode === 'signin' ? 'Welcome Back' : 'Join LSD'}
+              {mode === 'signin' ? 'Welcome Back' : 'Join Waflow'}
             </h1>
             <p className="text-sm text-lsd-gray-500 mt-1">
-              {mode === 'signin' ? 'Sign in to your account' : 'Create an account to start ordering'}
+              {mode === 'signin' ? 'Sign in to your workspace' : 'Create your business workspace'}
             </p>
           </div>
 
