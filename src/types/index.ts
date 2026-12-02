@@ -3,6 +3,7 @@ export interface Profile {
   name: string;
   phone: string;
   is_admin: boolean;
+  subscription_status?: 'inactive' | 'active' | 'cancelled' | 'past_due';
   created_at: string;
 }
 
