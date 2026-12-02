@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode, type ComponentType } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight, ArrowUpRight, Bot, Check, ChevronDown, ChevronRight, CircleHelp,
@@ -54,7 +54,7 @@ function Brand({ light = false }: { light?: boolean }) {
   </div>;
 }
 
-function Pill({ children, green = false }: { children: React.ReactNode; green?: boolean }) {
+function Pill({ children, green = false }: { children: ReactNode; green?: boolean }) {
   return <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${green ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}`}>{children}</span>;
 }
 
@@ -211,6 +211,6 @@ function PhonePreview({name,welcome,buttons}:{name:string;welcome:string;buttons
   return <div className="h-fit overflow-hidden rounded-[2rem] border-[7px] border-slate-900 bg-white shadow-2xl"><div className="flex items-center gap-3 bg-[#075e54] px-4 py-4 text-white"><div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15"><Store className="h-4 w-4"/></div><div><p className="text-sm font-bold">{name||'Your business'}</p><p className="text-[10px] text-emerald-100">business account</p></div><MoreHorizontal className="ml-auto h-5 w-5"/></div><div className="min-h-[470px] space-y-4 bg-[#e9eee9] p-4"><div className="max-w-[95%] rounded-2xl rounded-tl-sm bg-white p-3 text-sm leading-6 text-slate-700 shadow-sm">{welcome||'Your welcome message will appear here.'}<div className="mt-3 space-y-2">{buttons.length?buttons.map(b=><div key={b.id} className="rounded-lg border border-emerald-100 px-3 py-2 text-center text-xs font-bold text-emerald-700">{b.label}</div>):<p className="text-xs text-slate-400">No active buttons</p>}</div></div></div><div className="bg-white p-3"><div className="rounded-full bg-slate-100 px-4 py-3 text-xs text-slate-400">Message</div></div></div>;
 }
 
-function FlowNode({icon:Icon,title,detail}:{icon:React.ComponentType<{className?:string}>;title:string;detail:string}) {
+function FlowNode({icon:Icon,title,detail}:{icon:ComponentType<{className?:string}>;title:string;detail:string}) {
   return <div className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><div className="rounded-xl bg-emerald-50 p-3 text-emerald-700"><Icon className="h-5 w-5"/></div><div><p className="font-bold">{title}</p><p className="mt-1 text-xs text-slate-500">{detail}</p></div><ChevronRight className="ml-auto h-4 w-4 text-slate-300"/></div>;
 }
