@@ -24,7 +24,7 @@ export function Auth() {
         show(error, 'error');
       } else {
         show('Welcome back!', 'success');
-        navigate('/');
+        navigate('/dashboard');
       }
     } else {
       const { error } = await signUp(email, password, name, phone);
