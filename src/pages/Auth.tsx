@@ -46,7 +46,7 @@ export function Auth() {
         </button>
         <div className="card p-6 sm:p-8 shadow-card-hover">
           <div className="text-center mb-6">
-            <div className="inline-flex w-14 h-14 rounded-2xl bg-lsd-blue items-center justify-center font-display text-white text-3xl mb-3 shadow-blue">
+            <div className="inline-flex w-14 h-14 rounded-2xl bg-emerald-600 items-center justify-center font-display text-white text-3xl mb-3 shadow-lg">
               LSD
             </div>
             <h1 className="font-display text-3xl tracking-tight text-lsd-gray-900">
