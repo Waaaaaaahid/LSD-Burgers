@@ -16,6 +16,7 @@ import { AdminDashboard } from '@/admin/AdminDashboard';
 import { AdminOrders } from '@/admin/AdminOrders';
 import { AdminMenu } from '@/admin/AdminMenu';
 import { AdminSettings } from '@/admin/AdminSettings';
+import { SaaSLandingPage, SaaSDashboard } from '@/pages/WhatsAppSaaS';
 
 function App() {
   return (
@@ -25,19 +26,23 @@ function App() {
           <ToastProvider>
             <CartProvider>
               <Routes>
-                {/* Customer routes */}
-                <Route element={<Layout />}>
-                  <Route path="/" element={<Home />} />
-                  <Route path="/menu" element={<Menu />} />
-                  <Route path="/auth" element={<Auth />} />
-                  <Route path="/checkout" element={<Checkout />} />
-                  <Route path="/orders" element={<Orders />} />
-                  <Route path="/account" element={<Account />} />
-                  <Route path="/privacy" element={<Privacy />} />
-                  <Route path="/terms" element={<Terms />} />
+                {/* New WhatsApp automation SaaS */}
+                <Route path="/" element={<SaaSLandingPage />} />
+                <Route path="/dashboard/*" element={<SaaSDashboard />} />
+                <Route path="/auth" element={<Auth />} />
+
+                {/* Original LSD Burgers storefront is preserved */}
+                <Route path="/restaurant" element={<Layout />}>
+                  <Route index element={<Home />} />
+                  <Route path="menu" element={<Menu />} />
+                  <Route path="checkout" element={<Checkout />} />
+                  <Route path="orders" element={<Orders />} />
+                  <Route path="account" element={<Account />} />
+                  <Route path="privacy" element={<Privacy />} />
+                  <Route path="terms" element={<Terms />} />
                 </Route>
 
-                {/* Admin routes */}
+                {/* Original restaurant admin is preserved */}
                 <Route path="/admin" element={<AdminLayout />}>
                   <Route index element={<AdminDashboard />} />
                   <Route path="orders" element={<AdminOrders />} />
