@@ -15,7 +15,7 @@ app.use(helmet());
 app.use(cors({ origin: (origin, cb) => !origin || clientOrigins.includes(origin?.replace(/\/$/, '')) ? cb(null, true) : cb(null, false), credentials: false }));
 app.use(express.json({ limit: '2mb' }));
 
-const userSchema = new mongoose.Schema({ email:{type:String,required:true,unique:true,lowercase:true,trim:true}, passwordHash:{type:String,required:true}, name:{type:String,required:true,trim:true}, phone:{type:String,default:''}, is_admin:{type:Boolean,default:false} }, {timestamps:{createdAt:'created_at',updatedAt:'updated_at'}});
+const userSchema = new mongoose.Schema({ email:{type:String,required:true,unique:true,lowercase:true,trim:true}, passwordHash:{type:String,required:true}, name:{type:String,required:true,trim:true}, phone:{type:String,default:''}, is_admin:{type:Boolean,default:false}, subscription_status:{type:String,enum:['inactive','active','cancelled','past_due'],default:'inactive'} }, {timestamps:{createdAt:'created_at',updatedAt:'updated_at'}});
 const categorySchema = new mongoose.Schema({ name:{type:String,required:true}, slug:{type:String,required:true,unique:true}, sort_order:{type:Number,default:0}, icon:{type:String,default:''} }, {timestamps:true});
 const menuSchema = new mongoose.Schema({ category_id:{type:mongoose.Schema.Types.ObjectId,ref:'Category',required:true}, name:{type:String,required:true}, description:{type:String,default:''}, price:{type:Number,required:true}, image_url:{type:String,default:''}, is_veg:{type:Boolean,default:false}, is_bestseller:{type:Boolean,default:false}, is_available:{type:Boolean,default:true}, sort_order:{type:Number,default:0}, customizations:{type:Array,default:[]} }, {timestamps:{createdAt:'created_at',updatedAt:'updated_at'}});
 const settingsSchema = new mongoose.Schema({ _id:{type:Number,default:1}, is_open:{type:Boolean,default:true}, delivery_enabled:{type:Boolean,default:true}, pickup_enabled:{type:Boolean,default:true}, delivery_charge:{type:Number,default:30}, min_order_amount:{type:Number,default:99}, opening_time:{type:String,default:'11:00'}, closing_time:{type:String,default:'23:00'}, phone:{type:String,default:''}, address:{type:String,default:''}, name:{type:String,default:'LSD Burgers'}, tagline:{type:String,default:'Like Something Dope?'} });
@@ -27,7 +27,7 @@ const MenuItem=mongoose.models.MenuItem||mongoose.model('MenuItem',menuSchema);
 const RestaurantSettings=mongoose.models.RestaurantSettings||mongoose.model('RestaurantSettings',settingsSchema);
 const Order=mongoose.models.Order||mongoose.model('Order',orderSchema);
 
-const userOut=u=>({id:u._id.toString(),email:u.email,name:u.name,phone:u.phone,is_admin:u.is_admin,created_at:u.created_at});
+const userOut=u=>({id:u._id.toString(),email:u.email,name:u.name,phone:u.phone,is_admin:u.is_admin,subscription_status:u.subscription_status||'inactive',created_at:u.created_at});
 const tokenFor=u=>jwt.sign({id:u._id.toString()},JWT_SECRET,{expiresIn:'30d'});
 const categoryOut=c=>({id:c._id.toString(),name:c.name,slug:c.slug,sort_order:c.sort_order,icon:c.icon});
 const menuOut=i=>{const x=i.toObject();const c=x.category_id&&typeof x.category_id==='object'&&!x.category_id._bsontype?x.category_id:null;return {...x,id:i._id.toString(),category_id:c?c._id.toString():String(x.category_id),category:c?categoryOut(c):undefined};};
